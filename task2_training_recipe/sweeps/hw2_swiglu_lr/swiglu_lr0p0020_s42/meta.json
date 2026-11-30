@@ -1,0 +1,20 @@
+{
+ "name": "swiglu_lr0p0020",
+ "seed": 42,
+ "date": "2026-11-30T00:32:44",
+ "git": {
+  "commit": "8418fc1bae85657190f11749483bf2e729b9702c",
+  "branch": "main",
+  "dirty": true
+ },
+ "host": "redacted-host",
+ "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+ "python": "3.14.4",
+ "torch": "2.15.0",
+ "device": "mps (precision=fp32, compile=no)",
+ "world_size": 1,
+ "command": "../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/nanolm/train.py --config ../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/nanolm/configs/laptop/L4q_gpt_fineweb_quick.yaml train.max_time_sec=0.0 train.save_checkpoint=false train.eval_every=250 train.log_every=50 train.eval_tokens=262144 eval.sample_tokens=0 eval.final_eval_tokens=2097152 data.cache_dir=\"../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/data/nanolm\" train.max_steps=1000 train.batch_size=16 train.seq_len=512 train.grad_accum=2 model.dim=256 model.n_layers=4 model.n_heads=4 model.norm=\"rmsnorm\" model.pos=\"rope\" model.bias=false model.mlp=\"swiglu\" train.optimizer=\"adamw\" train.schedule=\"cosine\" train.lr=0.002 train.embed_lr=0.0 train.weight_decay=0.1 train.min_lr_frac=0.0 name=swiglu_lr0p0020 seed=42 run_dir=./task2_training_recipe/sweeps/hw2_swiglu_lr/swiglu_lr0p0020_s42 tags=[\"hw2_swiglu_lr\"]",
+ "tags": [
+  "hw2_swiglu_lr"
+ ]
+}

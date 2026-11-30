@@ -1,0 +1,35 @@
+name: hw2_gelu_lr_double
+base: ../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/nanolm/configs/laptop/L4q_gpt_fineweb_quick.yaml
+out_dir: ./task2_training_recipe
+seeds:
+- 1337
+- 42
+common:
+  train.max_time_sec: 0.0
+  train.save_checkpoint: false
+  train.eval_every: 250
+  train.log_every: 50
+  train.eval_tokens: 262144
+  eval.sample_tokens: 0
+  eval.final_eval_tokens: 2097152
+  data.cache_dir: ../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/data/nanolm
+  train.max_steps: 1000
+  train.batch_size: 16
+  train.seq_len: 512
+  train.grad_accum: 2
+  model.dim: 256
+  model.n_layers: 4
+  model.n_heads: 4
+runs:
+- name: gelu_lr0p0020
+  overrides:
+    model.norm: rmsnorm
+    model.pos: rope
+    model.bias: false
+    model.mlp: gelu
+    train.optimizer: adamw
+    train.schedule: cosine
+    train.lr: 0.002
+    train.embed_lr: 0.0
+    train.weight_decay: 0.1
+    train.min_lr_frac: 0.0

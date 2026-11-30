@@ -1,0 +1,45 @@
+name: hw2_tokenizers
+base: ../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/nanolm/configs/laptop/L3_tokenizer.yaml
+out_dir: ./task1_tokenizers
+seeds:
+- 1337
+common:
+  train.max_time_sec: 0.0
+  train.save_checkpoint: false
+  train.eval_every: 250
+  train.log_every: 50
+  train.eval_tokens: 0
+  eval.sample_tokens: 0
+  eval.final_eval_tokens: 0
+  data.cache_dir: ../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/data/nanolm
+  train.max_steps: 2000
+  train.seq_len: 256
+  train.batch_size: 32
+  train.grad_accum: 1
+runs:
+- name: char
+  overrides:
+    data.tokenizer: char
+- name: byte
+  overrides:
+    data.tokenizer: byte
+- name: word_2048
+  overrides:
+    data.tokenizer: word:2048
+- name: word_8192
+  overrides:
+    data.tokenizer: word:8192
+- name: sp_bpe_512
+  overrides:
+    data.tokenizer: sp_train:bpe:512
+- name: sp_bpe_2048
+  overrides:
+    data.tokenizer: sp_train:bpe:2048
+- name: sp_unigram_2048
+  overrides:
+    data.tokenizer: sp_train:unigram:2048
+- name: gpt2_bpe
+  overrides:
+    data.tokenizer: gpt2
+    train.batch_size: 8
+    train.grad_accum: 4

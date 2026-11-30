@@ -1,0 +1,3 @@
+name,val_bpb,dropout
+gpt2_bpe,2.9320518516440965,0.1
+gpt2_bpe_dropout_0p30,2.354144671957422,0.3

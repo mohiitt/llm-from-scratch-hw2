@@ -1,0 +1,36 @@
+name: hw2_scaling_lr
+base: ../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/nanolm/configs/laptop/L4q_gpt_fineweb_quick.yaml
+out_dir: ./task3_scaling
+seeds:
+- 1337
+common:
+  train.max_time_sec: 0.0
+  train.save_checkpoint: false
+  train.eval_every: 250
+  train.log_every: 50
+  train.eval_tokens: 262144
+  eval.sample_tokens: 0
+  eval.final_eval_tokens: 2097152
+  data.cache_dir: ../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/data/nanolm
+  train.max_steps: 1000
+  train.batch_size: 16
+  train.seq_len: 512
+  train.grad_accum: 2
+  model.norm: rmsnorm
+  model.pos: rope
+  model.bias: false
+  model.mlp: gelu
+  train.optimizer: adamw
+  train.lr: 0.001
+  train.embed_lr: 0.0
+  train.schedule: wsd
+  train.warmdown_frac: 0.3
+  train.min_lr_frac: 0.0
+  train.weight_decay: 0.1
+runs:
+- name: dim384_layers6_lr3e4
+  overrides:
+    model.dim: 384
+    model.n_layers: 6
+    model.n_heads: 6
+    train.lr: 0.0003

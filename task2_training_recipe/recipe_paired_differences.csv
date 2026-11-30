@@ -1,0 +1,4 @@
+comparison,base,variant,n_paired,delta_seed_1337,delta_seed_42,mean_delta_bpb,sample_sd_delta_bpb
+RMSNorm + RoPE vs textbook,gpt_textbook,rmsnorm_rope,2,-0.36574086543685835,-0.3591591463410766,-0.3624500058889675,0.0046539782044922725
+"WSD vs cosine, both AdamW",rmsnorm_rope,wsd_adamw,2,-0.07381601808572347,-0.07730349578284512,-0.0755597569342843,0.0024660191288715665
+"Muon vs AdamW, both WSD",wsd_adamw,wsd_muon,2,-0.23925500495129604,-0.24341766091498518,-0.2413363329331406,0.0029434422596712165

@@ -1,0 +1,25 @@
+name: hw2_tokenizer_fix
+base: ../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/nanolm/configs/laptop/L3_tokenizer.yaml
+out_dir: ./task1_tokenizers
+seeds:
+- 1337
+common:
+  train.max_time_sec: 0.0
+  train.save_checkpoint: false
+  train.eval_every: 250
+  train.log_every: 50
+  train.eval_tokens: 0
+  eval.sample_tokens: 0
+  eval.final_eval_tokens: 0
+  data.cache_dir: ../LLM-from-scratch-HW1/DeepDataMiningLearning/DeepDataMiningLearning/llm/data/nanolm
+  train.max_steps: 2000
+  train.seq_len: 256
+  train.batch_size: 32
+  train.grad_accum: 1
+runs:
+- name: gpt2_bpe_dropout_0p30
+  overrides:
+    data.tokenizer: gpt2
+    train.batch_size: 8
+    train.grad_accum: 4
+    model.dropout: 0.3
