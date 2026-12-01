@@ -198,7 +198,7 @@ Sweep configs record absolute paths from the original machine. Adjust the data a
 
 ## Final report
 
-**[Read the full HW2 report](report/HW2_Final_40_Run_Report.md)**
+**[Read the full HW2 report](report/019130137-LLM-HW2.pdf)**
 
 It covers methodology, complete results, learning curves, statistical interpretation, the scaling analysis, extra-credit findings and limitations.
 
